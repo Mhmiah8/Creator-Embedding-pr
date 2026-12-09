@@ -1,5 +1,7 @@
 # Creator Content Similarity Search Engine
 
+[![CI](https://github.com/Mhmiah8/Creator-Embedding-pr/actions/workflows/ci.yml/badge.svg)](https://github.com/Mhmiah8/Creator-Embedding-pr/actions/workflows/ci.yml)
+
 A Python-based creator discovery engine using **TF-IDF vectorization** and **cosine similarity**.
 
 ## Features
