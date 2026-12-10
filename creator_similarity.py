@@ -54,6 +54,9 @@ def build_sample_creator_dataset() -> list[dict[str, str]]:
                 {
                     "id": f"creator_{idx:03d}",
                     "name": f"Creator {idx:03d}",
+                    "genre": genre,
+                    "style": style,
+                    "format": content_format,
                     "bio": (
                         f"{style.title()} gaming creator focused on {genre} content. "
                         f"Produces {content_format} with strong audience interaction "

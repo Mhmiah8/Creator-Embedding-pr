@@ -2,13 +2,18 @@
 
 [![CI](https://github.com/Mhmiah8/Creator-Embedding-pr/actions/workflows/ci.yml/badge.svg)](https://github.com/Mhmiah8/Creator-Embedding-pr/actions/workflows/ci.yml)
 
-A Python-based creator discovery engine using **TF-IDF vectorization** and **cosine similarity**.
+A Python creator discovery engine with two search backends:
+
+- **TF-IDF** vectors + cosine similarity (scikit-learn), the keyword baseline
+- **Semantic embeddings** from a PyTorch sentence-transformer (`all-MiniLM-L6-v2`), searched as a vector index with a single matrix multiply and `torch.topk`
 
 ## Features
 
 - Sample dataset of **100 creator bios** across gaming, streaming, and content creation
 - Search function to find similar creators from a query bio
 - Precision@10 evaluation metric
+- Labelled evaluation set (`eval_set.py`): 20 plain-English queries (10 by genre, 10 by style) that avoid the bios' exact wording, each with 10 relevant creators
+- `evaluate.py` compares both engines; CI runs it on every push and posts the scores in the job summary
 
 ## Setup
 
@@ -44,6 +49,14 @@ example_eval_set = [
 ]
 print("Precision@10:", evaluate_precision_at_10(engine, example_eval_set))
 ```
+
+## Evaluation
+
+```bash
+python evaluate.py
+```
+
+RESULTS_PLACEHOLDER
 
 ## Run Tests
 
